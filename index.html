@@ -1,0 +1,349 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulario</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="Styles/style.css">
+
+</head>
+<body>
+    <h1>Formulario de captacion de venta</h1>
+    <form id="formulario">
+        <!--Datos del Cliente-->
+        <div id="datos_cliente"> 
+            <h2>Datos del Cliente:</h2>
+            <label for="Empresa">Empresa:</label>
+            <input type="text" id="empresa" name="empresa" required><br>
+
+            <label for="Contacto">Persona de contacto:</label>
+            <input type="text" id="contacto" name="contacto" required><br>
+
+            <label for="Direccion">Dirección:</label>
+            <input type="text" id="direccion" name="direccion" ><br>
+
+            <label for="Telefono">Teléfono:</label>
+            <input type="tel" id="telefono" name="telefono" required><br>
+
+            <label for="Mail">Mail:</label>
+            <input type="email" id="mail" name="mail" required><br>
+
+            <label for="Sector">Sector:</label>
+            <input type="text" id="sector" name="sector"><br>
+        </div>
+
+        <!--Datos Administrativos-->
+        <div id="datos_administrativos">
+            <div>
+                <h2>Fecha que solicita el cliente de Inicio</h2>
+                <input type="date" name="puestaEnMarcha" required><br><br>
+            </div>
+
+            <div>
+                <h2>Kit Digital</h2>
+                <label><input type="radio" name="kitDigital" value="si"> Sí</label>
+                <label><input type="radio" name="kitDigital" value="no"> No</label>
+            </div>
+
+            <div>
+                <h2>Kit Consulting</h2>
+                <label><input type="radio" name="kitConsulting" value="si" onclick="toggleKitConsulting(this.value)"> Sí</label>
+                <label><input type="radio" name="kitConsulting" value="no" onclick="toggleKitConsulting(this.value)"> No</label>
+            </div>
+            <div id="tipoKitConsulting" style="display: none;">
+                <input type="text" id="tipoKitConsulting" name="tipoKitConsulting" placeholder="Indica que Kit">
+            </div>   
+                    
+            <div>
+                <h2>Servicios a contratar:</h2>
+
+                    <!--A3erp-->
+                    <label><input type="checkbox" name="servicios" value="A3erp" onclick="toggleA3erp(this.value)"> A3erp</label>
+                    <div id="A3erpLicencia" style="display: none;">
+                        <h4>Licencias a contratar de A3erp: </h4>
+                        <input type="number" id="licenciasA3erp" name="licenciasA3erp" min="1">
+                    </div><br>
+
+                    <!--A3Innuva-->
+                    <label><input type="checkbox" name="servicios" value="A3Innuva" onclick="toggleA3Innuva(this.value)"> A3Innuva</label>
+                    <div id="A3Innuva" style="display: none;">
+                        <h4>Licencias a contratar de A3Innuva: </h4>
+                        <input type="number" id="licenciasA3Innuva" name="licenciasA3Innuva" min="1">
+                    </div><br>
+
+                    <!--A3Factura-->
+                    <label><input type="checkbox" name="servicios" value="A3Factura" onclick="toggleA3Factura(this.value)"> A3Factura</label>
+                    <div id="A3Factura" style="display: none;">
+                        <h4>Licencias a contratar de A3Factura: </h4>
+                        <input type="number" id="licenciasA3Factura" name="licenciasA3Factura" min="1">
+                    </div><br>
+
+                    <!--A3Contabilidad-->
+                    <label><input type="checkbox" name="servicios" value="A3Contabilidad" onclick="toggleA3Contabilidad(this.value)"> A3Contabilidad</label>
+                    <div id="A3Contabilidad" style="display: none;">
+                        <h4>Licencias a contratar de A3Contabilidad: </h4>
+                        <input type="number" id="licenciasA3Contabilidad" name="licenciasA3Contabilidad" min="1">
+                    </div><br>
+
+                    <!--Business Intelligence-->
+                    <label><input type="checkbox" name="servicios" value="Business_Intelligence" onclick="toggleBusinessIntelligence(this.value)"> Business Intelligence</label>
+                    <div id="businessIntelligence" style="display: none;">
+                        <h4>Licencias a contratar de Business intelligence: </h4>
+                        <input type="number" id="licenciasBusinessIntelligence" name="licenciasBusinessIntelligence" min="1">
+                    </div><br>
+
+                    <!--IRecursos-->
+                    <label><input type="checkbox" name="servicios" value="IRecursos" onclick="toggleIRecursos(this.value)"> IRecursos</label>
+                    <div id="IRecursos" style="display: none;">
+                        <h4>Licencias a contratar de IRecursos: </h4>
+                        <input type="number" id="licenciasIRecursos" name="licenciasIRecursos" min="1">
+                    </div><br>
+
+                    <!--Pipedrive-->
+                    <label><input type="checkbox" name="servicios" value="Pipedrive" onclick="togglePipedrive(this.value)"> Pipedrive</label>
+                    <div id="Pipedrive" style="display: none;">
+                        <h4>Licencias a contratar de Pipedrive: </h4>
+                        <input type="number" id="licenciasPipedrive" name="licenciasPipedrive" min="1">
+                    </div><br>
+
+                    <!--DOAS-->
+                    <label><input type="checkbox" name="servicios" value="Doas" onclick="toggleDOAS(this.value)"> Doas</label>
+                    <div id="Doas" style="display: none;">
+                        <h4>Licencias a contratar de Doas: </h4>
+                        <input type="number" id="licenciasDOAS" name="licenciasDOAS" min="1">
+                    </div><br>
+
+                    <!--POSA-->
+                    <label><input type="checkbox" name="servicios" value="Posa" onclick="togglePOSA(this.value)"> Posa</label>
+                    <div id="Posa" style="display: none;">
+                        <h4>Licencias a contratar de Posa: </h4>
+                        <input type="number" id="licenciasPOSA" name="licenciasPOSA" min="1">
+                    </div><br>
+
+                    <!--Web-->
+                    <label><input type="checkbox" name="servicios" value="Web" onclick="toggleWeb(this.value)"> Web</label>
+                    <div id="_Web" style="display: none;">
+                        <input type="text" id="licenciaWeb" name="licenciaWeb" placeholder="Más información">
+                    </div>
+                    <br>
+
+            </div><br>
+        </div>
+        
+        <!--Información que requiere del ERP-->
+        <div id="info_erp"> <!--Futuro especifico de A3ERP -- div id="A3ERP" style="display: none;"-->
+            <div>
+                <h2>Necesitas migrar datos (solo maestros)</h2>
+                <label><input type="radio" name="datos" value="si" onclick="toggleCheckboxes(this.value)"> Sí</label>
+                <label><input type="radio" name="datos" value="no" onclick="toggleCheckboxes(this.value)"> No</label>
+
+                <div id="checkboxes" style="display: none;">
+                    <h3>Que quieres migrar:</h3>
+                    <table>
+                        <tr>
+                            <th>
+                                <label><input type="checkbox" name="migrar" value="Clientes"> Clientes</label>
+                            </th>
+                            <th>
+                                <label><input type="checkbox" name="migrar" value="Proveedores"> Proveedores</label>
+                            </th>
+                            <th>
+                                <label><input type="checkbox" name="migrar" value="Articulos"> Artículos</label>
+                            </th>
+                        </tr>
+                        <tr>
+                            <th>
+                                <label><input type="checkbox" name="migrar" value="Bancos"> Bancos</label>
+                            </th>
+                            <th>
+                                <label><input type="checkbox" name="migrar" value="Cuentas"> Cuentas Bancarias</label>
+                            </th>
+                            <th>
+                                <label><input type="checkbox" name="migrar" value="Otros" onclick="toggleOtros(this.value)"> Otros</label>
+                            </th>
+                        </tr>
+                    </table>
+                </div>
+
+                <div id="otros" style="display: none;">
+                    <input type="text" id="otros" name="otros" placeholder="Indica que otros">
+                </div>
+
+                <h2>Quiere importar históricos</h2>
+                <label><input type="radio" name="historicos" value="si" onclick="toggleHistoricos(this.value)"> Sí</label>
+                <label><input type="radio" name="historicos" value="no" onclick="toggleHistoricos(this.value)"> No</label>
+
+                <div id="anys" style="display: none;">
+                    <h4>¿Cuántos años?</h4>
+                    <input type="number" id="anys" name="anys" min="0" max="5" placeholder="max. 5 años">
+                </div>
+            </div><br>
+            
+            <!--REVISAR ESTO, DROPDOWN INACABADO-->
+            <div>
+                <h2>¿Trabajas con Kits (Articulos)?</h2>
+                <label><input type="radio" name="kits" value="si" onclick="toggleKits(this.value)"> Sí</label>
+                <label><input type="radio" name="kits" value="no" onclick="toggleKits(this.value)"> No</label>
+
+                <select name="kits_" id="kits_" style="display: none;">
+                    <option value="" disabled selected>--Kits--</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                </select>
+                <div name="infoKits" id="infoKits" style="display: none;">
+                    <input type="text" id="infoKits" name="infoKits" placeholder="Indica más información sobre el/los kits">
+                </div>
+                                
+            </div><br>
+
+            <div>
+                <h2>¿Necesitas formatos de impresión específicos?</h2>
+                <label><input type="radio" name="impresion" value="si" onclick="toggleImpresion(this.value)"> Sí</label>
+                <label><input type="radio" name="impresion" value="no" onclick="toggleImpresion(this.value)"> No</label>
+            </div>
+
+            <div id="impresion" style="display: none;">
+                <h3>Indica que tipo</h3>
+                <label><input type="checkbox" name="_impresion" value="venta" onclick="toggleVenta(this.value)"> Venta</label>
+                <div id="impresionVenta" style="display: none;">
+                    <table>
+                        <tr>
+                            <th>
+                                <label><input type="checkbox" name="Venta" value="Oferta"> Oferta</label>
+                            </th>
+                            <th>
+                                <label><input type="checkbox" name="Venta" value="Pedido"> Pedido</label>
+                            </th>
+                            <th>
+                                <label><input type="checkbox" name="Venta" value="Albaran"> Albaran</label>
+                            </th>
+                            <th>
+                                <label><input type="checkbox" name="Venta" value="Factura"> Factura</label>
+                            </th>
+                        </tr>
+                        <tr>
+                            <th colspan="4">
+                                <label><input type="checkbox" name="Venta" value="Otros_Venta" onclick="toggleOtrosVenta(this.value)"> Otros</label>
+                            </th>
+                        </tr>
+                    </table>
+                </div>
+                <div id="otrosVenta" style="display: none;">
+                    <input type="text" id="otrosVenta" name="otrosVenta" placeholder="Indica que otros">
+                </div>
+
+                <label><input type="checkbox" name="_impresion" value="compra" onclick="toggleCompra(this.value)"> Compra</label>
+                <div id="impresionCompra" style="display: none;">
+                    <table>
+                        <tr>
+                            <th>
+                                <label><input type="checkbox" name="Compra" value="Oferta"> Oferta</label>
+                            </th>
+                            <th>
+                                <label><input type="checkbox" name="Compra" value="Pedido"> Pedido</label>
+                            </th>
+                            <th>
+                                <label><input type="checkbox" name="Compra" value="Albaran"> Albaran</label>
+                            </th>
+                            <th>
+                                <label><input type="checkbox" name="Compra" value="Factura"> Factura</label>
+                            </th>
+                        </tr>
+                        <tr>
+                            <th colspan="4">
+                                <label><input type="checkbox" name="Compra" value="Otros_Compra" onclick="toggleOtrosCompra(this.value)"> Otros</label>
+                            </th>
+                        </tr>
+                    </table>
+                </div>
+                <div id="otrosCompra" style="display: none;">
+                    <input type="text" id="otrosCompra" name="otrosCompra" placeholder="Indica que otros">
+                </div>
+            </div>
+
+            <div>
+                <h2>¿Requiere centro de Costes?</h2>
+                <label><input type="radio" name="centroCostes" value="si" onclick="toggleCostes(this.value)"> Sí</label>
+                <label><input type="radio" name="centroCostes" value="no" onclick="toggleCostes(this.value)"> No</label>
+
+                <select name="nivel" id="nivel" style="display: none;">
+                    <option value="" disabled selected>-- Elige un nivel --</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                </select>
+            </div><br>
+
+            <div>
+                <h2>¿Requiere analítica?</h2>
+                <label><input type="radio" name="analitica" value="si" onclick="toggleAnalitica(this.value)"> Sí</label>
+                <label><input type="radio" name="analitica" value="no" onclick="toggleAnalitica(this.value)""> No</label>
+            </div>
+            <div id="descAnalitica" style="display: none;">
+                <input type="text" id="descAnalitica" name="descAnalitica" placeholder="Describe las necesidades del cliente">
+            </div><br>
+
+            <div>
+                <h2>¿Tiene desarrollo?</h2>
+                <label><input type="radio" name="desarrollo" value="si" onclick="toggleDesarrollo(this.value)"> Sí</label>
+                <label><input type="radio" name="desarrollo" value="no" onclick="toggleDesarrollo(this.value)"> No</label>
+            </div>
+            <div id="descDesarrollo" style="display: none;">
+                <input type="text" id="descDesarrollo" name="descDesarrollo" placeholder="Describe las necesidades del cliente">
+            </div><br>
+
+            <div>
+                <h2>¿Requiere TPV?</h2>
+                <label><input type="radio" name="tpv" value="si" onclick="toggleTPV(this.value)"> Sí</label>
+                <label><input type="radio" name="tpv" value="no" onclick="toggleTPV(this.value)"> No</label>
+            </div>
+            <div id="_tpv" style="display: none;">
+                <input type="text" id="_tpv" name="_tpv" placeholder="Describe las necesidades del cliente">
+            </div>
+            <br>
+
+            <div>
+                <h2>¿Control de stocks?</h2>
+                <label><input type="radio" name="stocks" value="si" onclick="toggleStocks(this.value)"> Sí</label>
+                <label><input type="radio" name="stocks" value="no" onclick="toggleStocks(this.value)"> No</label>
+            </div>
+
+            <div id="_stocks" style="display: none;">
+                <input type="text" id="_stocks" name="_stocks" placeholder="Describe las necesidades del cliente">
+            </div>
+
+            <div>
+                <h3>¿Cómo nos conectamos al servidor?</h3>
+                <table>
+                    <tr>
+                        <th>
+                            <label><input type="radio" name="conectar" value="Jotelulu" onclick="toggleConexionOtros(this.value)"> Jotelulu</label>
+                        </th>
+                        <th>
+                            <label><input type="radio" name="conectar" value="Anydesk" onclick="toggleConexionOtros(this.value)"> Anydesk</label>
+                        </th>
+                    </tr>
+                    <tr>
+                        <th colspan="2">
+                            <label><input type="radio" name="conectar" value="Otro programa" onclick="toggleConexionOtros(this.value)"> Otro</label>
+                        </th>
+                    </tr>
+                </table>
+            </div>
+            <div id="_ConexionOtro" style="display: none;">
+                <input type="text" id="_ConexionOtro" name="_ConexionOtro" placeholder="Indica como nos conectamos al servidor">
+            </div>
+        </div>
+
+        <div class="centrado">
+            <button id="DescargarMail" type="button">Descargar los datos en PDF</button>
+            
+            <button id="EnviarMail" type="button">Enviar Por Correo</button>
+        </div>
+    </form>
+        <script src="Scripts/formulario.js"></script>
+</body>
+</html>
